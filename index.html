@@ -113,7 +113,10 @@ function move(d){if(playing)player=Math.max(-1,Math.min(1,player+d*.22))}
 function start(){score=0;lives=3;stage=1;round=0;player=0;ball=null;spawn=20;playing=true;el('score').textContent=0;el('lives').textContent=3;el('stage').textContent=1;el('center').style.display='none';el('hint').textContent='MOVE TO THE BALL · RECEIVE WHEN IT COMES CLOSE'}
   gtag('event','game_start');
 function end(){playing=false;el('center').style.display='block';el('center').innerHTML='<h1>GAME OVER</h1><p>Final Score: '+score+'</p><button id="again">PLAY AGAIN</button>';el('again').onclick=start}
-el('start').onclick=start;el('left').onpointerdown=e=>{e.preventDefault();move(-1)};el('right').onpointerdown=e=>{e.preventDefault();move(1)};el('receive').onpointerdown=e=>{e.preventDefault();receive()};
+el('start').onclick=()=>{
+  gtag('event','play_button_click');
+  start();
+};el('left').onpointerdown=e=>{e.preventDefault();move(-1)};el('right').onpointerdown=e=>{e.preventDefault();move(1)};el('receive').onpointerdown=e=>{e.preventDefault();receive()};
 let sx=0; c.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>25)move(dx>0?1:-1);else receive()},{passive:true});
 requestAnimationFrame(render);
 })();
