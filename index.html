@@ -1,13 +1,28 @@
+
 <!doctype html>
 <html lang="en">
-<head><meta name="google-site-verification" content="OcC4CBgf6pfJX88jGIPnotlN-1_euWdkUTH4OTAXnZk" />
-  <meta name="description" content="Play BATTLE ARENA 3D featuring VOLLEY SHIELD 3D online for free.">
+<head>
 <meta charset="utf-8">
+
+<meta name="google-site-verification" content="OcC4CBgf6pfJX88jGIPnotlN-1_euWdkUTH4OTAXnZk">
+
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
 <meta name="theme-color" content="#071b2c">
-<title>BATTLE ARENA 3D GAME - VOLLEY SHIELD 3D</title>
+
+<meta name="description" content="Play Volley Shield 3D online for free! Move left and right, receive the energy ball with your shield and beat your high score.">
+
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Volley Shield 3D - Play Free Online Game">
+<meta property="og:description" content="One Touch. Zero Drop. Play Volley Shield 3D online for free!">
+<meta property="og:type" content="website">
+
+<title>Volley Shield 3D - Play Free Online Game</title>
+
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071b2c;font-family:Arial,sans-serif;touch-action:none}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071b2c;font-family:Arial,sans-serif;touch-action:none}
 canvas{display:block;width:100%;height:100%}
 #ui{position:fixed;inset:0;pointer-events:none;color:#fff}
 .top{display:flex;justify-content:space-between;padding:12px 14px;font-weight:800;text-shadow:0 2px 4px #000}
@@ -25,101 +40,339 @@ button{border:0;border-radius:14px;padding:13px 24px;margin:6px;background:linea
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DVVSQ6VB86"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-DVVSQ6VB86');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DVVSQ6VB86');
 </script>
- 
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DVVSQ6VB86"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-DVVSQ6VB86');
-</script>
+
 </head>
-<footer style="background:#071b2c;color:white;text-align:center;padding:22px;font-family:Arial;">
-  <a href="about.html" style="color:#42eadd;margin:8px;">About Us</a>
-  <a href="contact.html" style="color:#42eadd;margin:8px;">Contact Us</a>
-  <a href="privacy.html" style="color:#42eadd;margin:8px;">Privacy Policy</a>
-  <p>© 2026 BATTLE ARENA</p>
-</footer>
+
 <body>
+
 <canvas id="game"></canvas>
+
 <div id="ui">
- <div class="top"><div class="pill">SCORE <span id="score">0</span></div><div class="pill">STAGE <span id="stage">1</span> · LIVES <span id="lives">3</span></div></div>
- <div id="center"><h1>VOLLEY SHIELD 3D</h1><p>One Touch. Zero Drop.<br>Receive the energy ball before it hits the court!</p><button id="start">PLAY GAME</button></div>
- <div id="flash"></div>
- <div id="hint">MOVE LEFT / RIGHT · TAP RECEIVE</div>
- <div id="controls"><button class="ctrl" id="left">◀ LEFT</button><button class="ctrl" id="receive">SHIELD<br>RECEIVE</button><button class="ctrl" id="right">RIGHT ▶</button></div>
+
+<div class="top">
+<div class="pill">SCORE <span id="score">0</span></div>
+<div class="pill">STAGE <span id="stage">1</span> · LIVES <span id="lives">3</span></div>
 </div>
+
+<div id="center">
+<h1>VOLLEY SHIELD 3D</h1>
+<p>One Touch. Zero Drop.<br>Receive the energy ball before it hits the court!</p>
+<button id="start">PLAY GAME</button>
+</div>
+
+<div id="flash"></div>
+
+<div id="hint">MOVE LEFT / RIGHT · TAP RECEIVE</div>
+
+<div id="controls">
+<button class="ctrl" id="left">◀ LEFT</button>
+<button class="ctrl" id="receive">SHIELD<br>RECEIVE</button>
+<button class="ctrl" id="right">RIGHT ▶</button>
+</div>
+
+</div>
+
+<footer style="background:#071b2c;color:white;text-align:center;padding:22px;font-family:Arial;">
+<a href="about.html" style="color:#42eadd;margin:8px;">About Us</a>
+<a href="contact.html" style="color:#42eadd;margin:8px;">Contact Us</a>
+<a href="privacy.html" style="color:#42eadd;margin:8px;">Privacy Policy</a>
+<p>© 2026 VOLLEY SHIELD 3D</p>
+</footer>
+
 <script>
 (()=>{
 const c=document.getElementById('game'),ctx=c.getContext('2d');
+
 let W=0,H=0,playing=false,score=0,lives=3,stage=1,player=0,ball=null,flashT=0,perfect=0,last=0,spawn=0,round=0;
-function resize(){W=c.width=Math.floor(innerWidth*Math.min(devicePixelRatio||1,1.5));H=c.height=Math.floor(innerHeight*Math.min(devicePixelRatio||1,1.5));}
-addEventListener('resize',resize);resize();
+
+function resize(){
+W=c.width=Math.floor(innerWidth*Math.min(devicePixelRatio||1,1.5));
+H=c.height=Math.floor(innerHeight*Math.min(devicePixelRatio||1,1.5));
+}
+addEventListener('resize',resize);
+resize();
+
 const el=id=>document.getElementById(id);
-function say(t){el('flash').textContent=t;flashT=35}
+
+function say(t){
+el('flash').textContent=t;
+flashT=35;
+}
+
 function court(){
- ctx.fillStyle='#081a2b';ctx.fillRect(0,0,W,H);
- let sky=ctx.createLinearGradient(0,0,0,H*.55);sky.addColorStop(0,'#0a2842');sky.addColorStop(1,'#24627a');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.55);
- // stadium lights
- for(let i=0;i<6;i++){let x=W*(.08+i*.17);ctx.fillStyle='#d6fff9';ctx.globalAlpha=.6;ctx.beginPath();ctx.arc(x,H*.12,3,0,7);ctx.fill();ctx.globalAlpha=1}
- let top=H*.38,bot=H*.9;
- ctx.fillStyle='#137c86';ctx.beginPath();ctx.moveTo(W*.18,top);ctx.lineTo(W*.82,top);ctx.lineTo(W*1.05,bot);ctx.lineTo(-W*.05,bot);ctx.closePath();ctx.fill();
- ctx.strokeStyle='#a8fff2';ctx.lineWidth=2;
- function line(x1,y1,x2,y2){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
- line(W*.18,top,W*.82,top);line(W*.82,top,W*1.05,bot);line(W*.18,top,-W*.05,bot);line(W*.5,top,W*.5,bot);
- line(W*.08,H*.68,W*.92,H*.68);line(W*.25,H*.47,W*.75,H*.47);
- // net
- ctx.strokeStyle='#d9fff9';ctx.lineWidth=3;line(W*.14,H*.42,W*.86,H*.42);
- ctx.lineWidth=1;for(let i=0;i<=18;i++){let x=W*(.14+i*.04);line(x,H*.42,x,H*.47)}
- // player
- let px=W*(.5+player*.32),py=H*.79;
- ctx.fillStyle='#04121d';ctx.beginPath();ctx.ellipse(px,py+H*.045,W*.055,H*.018,0,0,7);ctx.fill();
- ctx.fillStyle='#ffce8a';ctx.beginPath();ctx.arc(px,py-H*.055,W*.025,0,7);ctx.fill();
- ctx.fillStyle='#19d7c0';ctx.beginPath();ctx.roundRect(px-W*.027,py-H*.03,W*.054,H*.085,8);ctx.fill();
- ctx.strokeStyle='#ffce8a';ctx.lineWidth=6;ctx.lineCap='round';
- ctx.beginPath();ctx.moveTo(px-W*.02,py);ctx.lineTo(px-W*.055,py-H*.035);ctx.moveTo(px+W*.02,py);ctx.lineTo(px+W*.055,py-H*.035);ctx.stroke();
- ctx.strokeStyle='#0a2539';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(px-W*.012,py+H*.04);ctx.lineTo(px-W*.025,py+H*.09);ctx.moveTo(px+W*.012,py+H*.04);ctx.lineTo(px+W*.025,py+H*.09);ctx.stroke();
- // shield arc
- if(perfect>0){ctx.strokeStyle='#7dfff0';ctx.lineWidth=5;ctx.beginPath();ctx.arc(px,py-H*.005,W*.09,Math.PI*1.1,Math.PI*1.9);ctx.stroke()}
+ctx.fillStyle='#081a2b';
+ctx.fillRect(0,0,W,H);
+
+let sky=ctx.createLinearGradient(0,0,0,H*.55);
+sky.addColorStop(0,'#0a2842');
+sky.addColorStop(1,'#24627a');
+ctx.fillStyle=sky;
+ctx.fillRect(0,0,W,H*.55);
+
+for(let i=0;i<6;i++){
+let x=W*(.08+i*.17);
+ctx.fillStyle='#d6fff9';
+ctx.globalAlpha=.6;
+ctx.beginPath();
+ctx.arc(x,H*.12,3,0,7);
+ctx.fill();
+ctx.globalAlpha=1;
 }
+
+let top=H*.38,bot=H*.9;
+ctx.fillStyle='#137c86';
+ctx.beginPath();
+ctx.moveTo(W*.18,top);
+ctx.lineTo(W*.82,top);
+ctx.lineTo(W*1.05,bot);
+ctx.lineTo(-W*.05,bot);
+ctx.closePath();
+ctx.fill();
+
+ctx.strokeStyle='#a8fff2';
+ctx.lineWidth=2;
+
+function line(x1,y1,x2,y2){
+ctx.beginPath();
+ctx.moveTo(x1,y1);
+ctx.lineTo(x2,y2);
+ctx.stroke();
+}
+
+line(W*.18,top,W*.82,top);
+line(W*.82,top,W*1.05,bot);
+line(W*.18,top,-W*.05,bot);
+line(W*.5,top,W*.5,bot);
+line(W*.08,H*.68,W*.92,H*.68);
+line(W*.25,H*.47,W*.75,H*.47);
+
+ctx.strokeStyle='#d9fff9';
+ctx.lineWidth=3;
+line(W*.14,H*.42,W*.86,H*.42);
+
+ctx.lineWidth=1;
+for(let i=0;i<=18;i++){
+let x=W*(.14+i*.04);
+line(x,H*.42,x,H*.47);
+}
+
+let px=W*(.5+player*.32),py=H*.79;
+
+ctx.fillStyle='#04121d';
+ctx.beginPath();
+ctx.ellipse(px,py+H*.045,W*.055,H*.018,0,0,7);
+ctx.fill();
+
+ctx.fillStyle='#ffce8a';
+ctx.beginPath();
+ctx.arc(px,py-H*.055,W*.025,0,7);
+ctx.fill();
+
+ctx.fillStyle='#19d7c0';
+ctx.beginPath();
+ctx.roundRect(px-W*.027,py-H*.03,W*.054,H*.085,8);
+ctx.fill();
+
+ctx.strokeStyle='#ffce8a';
+ctx.lineWidth=6;
+ctx.lineCap='round';
+ctx.beginPath();
+ctx.moveTo(px-W*.02,py);
+ctx.lineTo(px-W*.055,py-H*.035);
+ctx.moveTo(px+W*.02,py);
+ctx.lineTo(px+W*.055,py-H*.035);
+ctx.stroke();
+
+ctx.strokeStyle='#0a2539';
+ctx.lineWidth=7;
+ctx.beginPath();
+ctx.moveTo(px-W*.012,py+H*.04);
+ctx.lineTo(px-W*.025,py+H*.09);
+ctx.moveTo(px+W*.012,py+H*.04);
+ctx.lineTo(px+W*.025,py+H*.09);
+ctx.stroke();
+
+if(perfect>0){
+ctx.strokeStyle='#7dfff0';
+ctx.lineWidth=5;
+ctx.beginPath();
+ctx.arc(px,py-H*.005,W*.09,Math.PI*1.1,Math.PI*1.9);
+ctx.stroke();
+}
+}
+
 function drawBall(){
- if(!ball)return;
- let x=W*(.5+ball.x*.34),y=H*(.42+ball.z*.35),r=Math.max(7,W*.022*(.5+ball.z));
- let sx=W*(.5+ball.x*.34),sy=H*(.86);
- ctx.fillStyle='#06232b88';ctx.beginPath();ctx.ellipse(sx,sy,r*1.7,r*.5,0,0,7);ctx.fill();
- let g=ctx.createRadialGradient(x-r*.35,y-r*.4,2,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.35,'#b9fff4');g.addColorStop(1,'#08a9c7');
- ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
- ctx.strokeStyle='#087a91';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r*.7,-1,1.7);ctx.stroke();
+if(!ball)return;
+
+let x=W*(.5+ball.x*.34);
+let y=H*(.42+ball.z*.35);
+let r=Math.max(7,W*.022*(.5+ball.z));
+
+let sx=W*(.5+ball.x*.34),sy=H*(.86);
+
+ctx.fillStyle='#06232b88';
+ctx.beginPath();
+ctx.ellipse(sx,sy,r*1.7,r*.5,0,0,7);
+ctx.fill();
+
+let g=ctx.createRadialGradient(x-r*.35,y-r*.4,2,x,y,r);
+g.addColorStop(0,'#fff');
+g.addColorStop(.35,'#b9fff4');
+g.addColorStop(1,'#08a9c7');
+
+ctx.fillStyle=g;
+ctx.beginPath();
+ctx.arc(x,y,r,0,7);
+ctx.fill();
+
+ctx.strokeStyle='#087a91';
+ctx.lineWidth=2;
+ctx.beginPath();
+ctx.arc(x,y,r*.7,-1,1.7);
+ctx.stroke();
 }
+
 function update(dt){
- if(!playing)return;
- if(!ball){spawn-=dt;if(spawn<=0){ball={x:(Math.random()-.5)*1.55,z:0,vx:(Math.random()-.5)*.009,vy:.006+stage*.0015};spawn=65}}
- if(ball){ball.x+=ball.vx*dt;ball.z+=ball.vy*dt;
- if(ball.z>1.25){ball=null;lives--;el('lives').textContent=lives;say('BALL DROPPED!');if(lives<=0)end();spawn=45}
- }
- if(perfect>0)perfect--;
+if(!playing)return;
+
+if(!ball){
+spawn-=dt;
+if(spawn<=0){
+ball={
+x:(Math.random()-.5)*1.55,
+z:0,
+vx:(Math.random()-.5)*.009,
+vy:.006+stage*.0015
+};
+spawn=65;
 }
-function render(t){let dt=Math.min(2,(t-last)/16.67||1);last=t;court();drawBall();update(dt);if(flashT>0)flashT--;else el('flash').textContent='';requestAnimationFrame(render)}
-function receive(){if(!playing||!ball)return;let dx=Math.abs(ball.x-player*.95),near=ball.z>.45&&ball.z<1.28&&dx<.34;
- if(near){score+=dx<.13?20:10;el('score').textContent=score;ball=null;perfect=25;say(dx<.13?'PERFECT SHIELD +20':'GOOD RECEIVE +10');round++;if(round>=8){round=0;stage=Math.min(4,stage+1);el('stage').textContent=stage;say('STAGE '+stage+'!')}}
- else say('TOO EARLY / MOVE TO BALL');
 }
-function move(d){if(playing)player=Math.max(-1,Math.min(1,player+d*.22))}
-function start(){score=0;lives=3;stage=1;round=0;player=0;ball=null;spawn=20;playing=true;el('score').textContent=0;el('lives').textContent=3;el('stage').textContent=1;el('center').style.display='none';el('hint').textContent='MOVE TO THE BALL · RECEIVE WHEN IT COMES CLOSE'}
-  gtag('event','game_start');
-function end(){playing=false;el('center').style.display='block';el('center').innerHTML='<h1>GAME OVER</h1><p>Final Score: '+score+'</p><button id="again">PLAY AGAIN</button>';el('again').onclick=start}
-el('start').onclick=()=>{
-  gtag('event','play_button_click');
-  start();
-};el('left').onpointerdown=e=>{e.preventDefault();move(-1)};el('right').onpointerdown=e=>{e.preventDefault();move(1)};el('receive').onpointerdown=e=>{e.preventDefault();receive()};
-let sx=0; c.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>25)move(dx>0?1:-1);else receive()},{passive:true});
+
+if(ball){
+ball.x+=ball.vx*dt;
+ball.z+=ball.vy*dt;
+
+if(ball.z>1.25){
+ball=null;
+lives--;
+el('lives').textContent=lives;
+say('BALL DROPPED!');
+if(lives<=0)end();
+spawn=45;
+}
+}
+
+if(perfect>0)perfect--;
+}
+
+function render(t){
+let dt=Math.min(2,(t-last)/16.67||1);
+last=t;
+court();
+drawBall();
+update(dt);
+
+if(flashT>0)flashT--;
+else el('flash').textContent='';
+
 requestAnimationFrame(render);
+}
+
+function receive(){
+if(!playing||!ball)return;
+
+let dx=Math.abs(ball.x-player*.95);
+let near=ball.z>.45&&ball.z<1.28&&dx<.34;
+
+if(near){
+score+=dx<.13?20:10;
+el('score').textContent=score;
+ball=null;
+perfect=25;
+say(dx<.13?'PERFECT SHIELD +20':'GOOD RECEIVE +10');
+round++;
+
+if(round>=8){
+round=0;
+stage=Math.min(4,stage+1);
+el('stage').textContent=stage;
+say('STAGE '+stage+'!');
+}
+}
+else say('TOO EARLY / MOVE TO BALL');
+}
+
+function move(d){
+if(playing)player=Math.max(-1,Math.min(1,player+d*.22));
+}
+
+function start(){
+score=0;
+lives=3;
+stage=1;
+round=0;
+player=0;
+ball=null;
+spawn=20;
+playing=true;
+
+el('score').textContent=0;
+el('lives').textContent=3;
+el('stage').textContent=1;
+el('center').style.display='none';
+el('hint').textContent='MOVE TO THE BALL · RECEIVE WHEN IT COMES CLOSE';
+
+gtag('event','game_start');
+}
+
+function end(){
+playing=false;
+el('center').style.display='block';
+el('center').innerHTML='<h1>GAME OVER</h1><p>Final Score: '+score+'</p><button id="again">PLAY AGAIN</button>';
+el('again').onclick=start;
+}
+
+el('start').onclick=()=>{
+gtag('event','play_button_click');
+start();
+};
+
+el('left').onpointerdown=e=>{
+e.preventDefault();
+move(-1);
+};
+
+el('right').onpointerdown=e=>{
+e.preventDefault();
+move(1);
+};
+
+el('receive').onpointerdown=e=>{
+e.preventDefault();
+receive();
+};
+
+let sx=0;
+
+c.addEventListener('touchstart',e=>{
+sx=e.touches[0].clientX;
+},{passive:true});
+
+c.addEventListener('touchend',e=>{
+let dx=e.changedTouches[0].clientX-sx;
+if(Math.abs(dx)>25)move(dx>0?1:-1);
+else receive();
+},{passive:true});
+
+requestAnimationFrame(render);
+
 })();
 </script>
-</body></html>
+
+</body>
+</html>
